@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: rentirajme-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/rentirajme}
+    username: ${DATABASE_USER:rentirajme}
+    password: ${DATABASE_PASSWORD:rentirajme}
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
