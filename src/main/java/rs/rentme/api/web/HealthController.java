@@ -1,4 +1,4 @@
-package rs.rentirajme.api.web;
+package rs.rentme.api.web;
 
 import java.util.Map;
 
