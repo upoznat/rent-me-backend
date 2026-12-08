@@ -38,6 +38,17 @@ public class AccountService implements UserDetailsService {
 		return accounts.save(account);
 	}
 
+	@Transactional
+	public Account changeRole(String email, AccountRole role) {
+		Account account = accounts.findByEmail(normalizeEmail(email)).orElseThrow(AccountNotFoundException::new);
+		if (account.getRole() == AccountRole.ADMIN && role == AccountRole.USER
+				&& accounts.countByRole(AccountRole.ADMIN) <= 1) {
+			throw new LastAdminException();
+		}
+		account.setRole(role);
+		return accounts.save(account);
+	}
+
 	@Override
 	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 		return accounts.findByEmail(normalizeEmail(email))

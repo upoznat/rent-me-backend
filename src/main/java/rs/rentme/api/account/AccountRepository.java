@@ -10,4 +10,6 @@ public interface AccountRepository extends JpaRepository<Account, UUID> {
 	Optional<Account> findByEmail(String email);
 
 	boolean existsByEmail(String email);
+
+	long countByRole(AccountRole role);
 }

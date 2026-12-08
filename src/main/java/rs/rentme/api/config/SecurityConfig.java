@@ -67,21 +67,28 @@ public class SecurityConfig {
 						.logoutUrl("/api/v1/auth/logout")
 						.logoutSuccessHandler((request, response, authentication) ->
 								response.setStatus(HttpServletResponse.SC_NO_CONTENT)))
-				.exceptionHandling(ex -> ex.authenticationEntryPoint((request, response, authException) -> {
-					response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-					response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-					response.setCharacterEncoding(StandardCharsets.UTF_8.name());
-					response.getWriter().write("{\"error\":\"Prijavi se.\"}");
-				}))
+				.exceptionHandling(ex -> ex
+						.authenticationEntryPoint((request, response, authException) ->
+								writeError(response, HttpServletResponse.SC_UNAUTHORIZED, "Prijavi se."))
+						.accessDeniedHandler((request, response, denied) ->
+								writeError(response, HttpServletResponse.SC_FORBIDDEN, "Nemaš ovlašćenje.")))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers("/error").permitAll()
 						.requestMatchers("/api/v1/health").permitAll()
 						.requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
 						.requestMatchers("/api/v1/auth/register", "/api/v1/auth/login").permitAll()
+						.requestMatchers("/api/v1/accounts/role").hasRole("ADMIN")
 						.anyRequest().authenticated())
 				.addFilterAfter(new CsrfCookieFilter(), CsrfFilter.class);
 
 		return http.build();
+	}
+
+	private static void writeError(HttpServletResponse response, int status, String message) throws IOException {
+		response.setStatus(status);
+		response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+		response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+		response.getWriter().write("{\"error\":\"" + message + "\"}");
 	}
 
 	/**
