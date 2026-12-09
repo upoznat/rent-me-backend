@@ -1,0 +1,22 @@
+# Local work on your computer. Start with the development profile:
+#   IntelliJ: Active profiles = development
+#   Maven:    mvn spring-boot:run -Dspring-boot.run.profiles=development
+spring:
+  docker:
+    compose:
+      enabled: true
+      file: compose.yaml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/rentme
+    username: rentme
+    password: rentme!
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+logging:
+  level:
+    rs.rentme: DEBUG

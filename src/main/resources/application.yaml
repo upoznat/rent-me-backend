@@ -1,10 +1,12 @@
+# Shared settings, safe for production. There is no database address or password here:
+# production sets SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME and SPRING_DATASOURCE_PASSWORD.
+# Local work runs with the development profile (application-development.yaml).
 spring:
   application:
     name: rentme-api
-  datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/rentme}
-    username: ${DATABASE_USER:rentme}
-    password: ${DATABASE_PASSWORD:rentme}
+  docker:
+    compose:
+      enabled: false
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
     enabled: true
@@ -19,6 +21,7 @@ server:
     session:
       cookie:
         http-only: true
+        secure: true
         same-site: lax
 
 management:
